@@ -361,14 +361,21 @@ features = [
 # - https://zensical.org/docs/setup/colors/
 # ----------------------------------------------------------------------------
 [[project.theme.palette]]
-scheme = "default"
-toggle.icon = "lucide/moon"
-toggle.name = "Тёмный режим"
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun"
+toggle.name = "Переключиться на светлую тему"
 
 [[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Переключиться на тёмную тему"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-toggle.icon = "lucide/sun"
-toggle.name = "Светлый режим"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Переключиться на системную тему"
 
 # ----------------------------------------------------------------------------
 # In the "font" subsection you can configure the fonts used. By default, fonts
