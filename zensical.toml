@@ -118,6 +118,7 @@ nav = [
     ]},
     {"Критические изменения" = [
         "breaking-changes/index.md",
+        "breaking-changes/meta-escape.md",
         "breaking-changes/deprecation-version.md",
         "breaking-changes/adjacent-compounds.md",
         "breaking-changes/function-name.md",

@@ -11,6 +11,8 @@ icon: lucide/newspaper
 
 Эти критические изменения скоро будут выпущены или были недавно выпущены:
 
+* [Экранированные строки в `sass:meta`](../breaking-changes/meta-escape/) начиная с Dart Sass 1.109.0.
+
 * [Передача будущих версий в `Options.fatalDeprecations`](../breaking-changes/deprecation-version/) в JS API, начиная с Dart Sass 1.107.0.
 
 * [Смежные составные селекторы](../breaking-changes/adjacent-compounds/), начиная с Dart Sass 1.100.0.
