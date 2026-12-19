@@ -1,3 +1,71 @@
 .md-grid {
     max-width: 100%;
 }
+
+.md-typeset .grid.error {
+    --error-accent: #d6336c;
+    --error-surface: rgba(214, 51, 108, 0.05);
+    --error-border: rgba(214, 51, 108, 0.22);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.error {
+    --error-accent: #ff6f91;
+    --error-surface: rgba(255, 111, 145, 0.09);
+    --error-border: rgba(255, 111, 145, 0.3);
+}
+
+.md-typeset .grid.error > .tabbed-set,
+.md-typeset .grid.error > .highlight {
+    border: 1px solid var(--error-border);
+    border-radius: 0.4rem;
+    overflow: hidden;
+}
+
+.md-typeset .grid.error > .tabbed-set > .tabbed-content {
+    flex: 1;
+    background-color: var(--error-surface);
+}
+
+.md-typeset .grid.error > .tabbed-set > .tabbed-labels {
+    position: relative;
+    box-shadow: 0 -0.05rem var(--error-border) inset;
+}
+
+.md-typeset .grid.error > .tabbed-set > .tabbed-control {
+    display: none;
+}
+
+.md-typeset .grid.error > .tabbed-set > .tabbed-labels::after {
+    content: "\2715";
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    transform: translateY(-50%);
+    color: var(--error-accent);
+    font-size: 1.2rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.md-typeset .grid.error .md-code__nav {
+    background-color: transparent;
+}
+
+.md-typeset .grid.error .md-code__nav:hover {
+    background-color: var(--error-border);
+}
+
+.md-typeset .grid.error .tabbed-block pre > code,
+.md-typeset .grid.error > .highlight pre > code {
+    background-color: transparent;
+}
+
+.md-typeset .grid.error > .highlight {
+    background-color: var(--error-surface);
+}
+
+.md-typeset .grid.error > .highlight span.filename {
+    color: var(--error-accent);
+    background-color: var(--error-surface);
+    border-bottom-color: var(--error-border);
+}
