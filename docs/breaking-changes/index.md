@@ -15,7 +15,7 @@ icon: lucide/newspaper
 
 * [Передача будущих версий в `Options.fatalDeprecations`](../breaking-changes/deprecation-version/) в JS API, начиная с Dart Sass 1.107.0.
 
-* [Смежные составные селекторы](../breaking-changes/adjacent-compounds/), начиная с Dart Sass 1.100.0.
+* [Смежные составные селекторы](../breaking-changes/adjacent-compounds/), начиная с Dart Sass 2.0.0.
 
 * [Дополнительные имена встроенных CSS-функций](../breaking-changes/function-name/), начиная с Dart Sass 1.98.0
 
