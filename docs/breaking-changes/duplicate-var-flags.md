@@ -3,14 +3,53 @@ title: Дублирующиеся флаги переменных
 icon: lucide/newspaper
 ---
 
-> Переменные будут разрешать только один флаг `!global` или `!default`. Дублирующиеся флаги никогда не имели дополнительного эффекта, это просто обеспечивает большую согласованность таблиц стилей.
+> Переменные теперь допускают только один флаг `!global` или `!default`.
 
-## Фаза 1 {#phase-1}
+<div class="grid error" markdown>
 
-Начиная с Dart Sass 2.0.0, если одно объявление переменной содержит более одного флага `!global` или `!default`, это будет синтаксической ошибкой. Это означает, что `$var: value !default !default` будет запрещено. `$var: value !global !default` по-прежнему будет разрешено.
+=== "SCSS"
 
-## Переходный период {#transition-period}
+    ```scss
+    $color: red !default !default;
+    ```
 
-До выпуска Dart Sass 2.0.0 множественные копии флага просто выдают предупреждения об устаревании.
+=== "Sass"
+
+    ```sass
+    $color: red !default !default
+    ```
+
+```ini title="Ошибка"
+Only one !default is allowed per declaration.
+  ╷
+1 │ $color: red !default !default;
+  │                      ^^^^^^^^
+  ╵
+  - 1:22  root stylesheet
+```
+
+</div>
+
+Объявление переменной с одним флагом каждого типа по-прежнему разрешено:
+
+<div class="grid" markdown>
+
+=== "SCSS"
+
+    ```scss
+    $color: red !global !default;
+    ```
+
+=== "Sass"
+
+    ```sass
+    $color: red !global !default
+    ```
+
+</div>
+
+## Историческое поведение {#historical-behavior}
+
+До Dart Sass 2.0.0 дополнительные копии одного и того же флага игнорировались. Такое поведение было объявлено устаревшим в Dart Sass 1.62.0.
 
 --8<-- "includes/silence-warnings.md"

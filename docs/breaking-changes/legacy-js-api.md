@@ -3,7 +3,9 @@ title: Устаревший JS API
 icon: lucide/newspaper
 ---
 
-> Dart Sass изначально использовал API, основанный на API Node Sass, но в Dart Sass 1.45.0 заменил его на новый современный API. Устаревший JS API теперь устарел и будет удалён в Dart Sass 2.0.0.
+> Dart Sass изначально использовал API, основанный на API Node Sass, но заменил его на новый современный API.
+
+Устаревший API был удалён в Dart Sass 2.0.0 после того, как был объявлен устаревшим в 1.45.0. Архивную документацию по нему можно найти [в репозитории Node Sass](https://github.com/sass/node-sass/blob/master/README.md#usage).
 
 ## Перенос использования {#migration-usage}
 

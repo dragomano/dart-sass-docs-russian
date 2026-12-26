@@ -3,46 +3,45 @@ title: "-moz-document"
 icon: lucide/newspaper
 ---
 
-> Ранее в Firefox существовало правило @-moz-document, требовавшее специального разбора. Поскольку поддержка этого правила удаляется из Firefox, Sass находится в процессе удаления поддержки его специального разбора.
+> Раньше в Firefox было правило `@-moz-document`, требовавшее специального разбора. Поскольку [Firefox отказался от поддержки этого правила](https://web.archive.org/web/20200528221656/https://www.fxsitecompat.dev/en-CA/docs/2018/moz-document-support-has-been-dropped-except-for-empty-url-prefix/), Sass также убрал специальный разбор.
 
-Исторически Sass поддерживал специальный разбор правила `@-moz-document`. По мере того как [Firefox отказался от поддержки этого правила](https://web.archive.org/web/20200528221656/https://www.fxsitecompat.dev/en-CA/docs/2018/moz-document-support-has-been-dropped-except-for-empty-url-prefix/), Sass также откажется от специального разбора и будет рассматривать его как неизвестное at-правило.
+`@-moz-document` теперь разбирается так же, как любое другое [обычное at-правило CSS](../at-rules/css/).
 
-**Есть одно исключение**: по‑прежнему допускается функция с пустым url‑prefix, так как она используется в хаке, нацеленном на Firefox.
+## Историческое поведение {#historical-behavior}
 
-<div class="grid" markdown>
+Исторически у `@-moz-document` была собственная логика разбора. В большинстве случаев это означало, что он запрещал синтаксис, допустимый для обычных at-правил, но кроме того, он разбирал функцию `domain()` по тем же специальным правилам, что и `url()`.
+
+<div class="grid error" markdown>
 
 === "SCSS"
 
     ```scss
-    @-moz-document url-prefix() {
+    @-moz-document domain(http://mozilla.org) {
       .error {
         color: red;
       }
     }
     ```
 
-=== "SASS"
+=== "Sass"
 
     ```sass
-    @-moz-document url-prefix()
+    @-moz-document domain(http://mozilla.org)
       .error
         color: red
     ```
 
-```css title="CSS"
-@-moz-document url-prefix() {
-  .error {
-    color: red;
-  }
-}
+```ini title="Ошибка"
+expected ")".
+  ╷
+2 │   .error {
+  │          ^
+  ╵
+  - 2:10  root stylesheet
 ```
 
 </div>
 
-## Переходный период {#transition-period}
-
-Сначала мы будем выдавать предупреждения об устаревании для всех использований `@-moz-document`, за исключением хака с пустым url-prefix.
-
-В Dart Sass 2.0 `@-moz-document` будет рассматриваться как неизвестное at-правило.
+Начиная с версии 1.7.2, Dart Sass выдавал предупреждение об устаревании `moz-document` для любого правила `@-moz-document`, кроме тех, что содержали только пустую функцию `url-prefix()`, поскольку она всё ещё используется как CSS-хак для таргетинга Firefox.
 
 --8<-- "includes/silence-warnings.md"
